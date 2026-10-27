@@ -1,0 +1,5 @@
+train: C:/Users/JoãoF/Desktop/drone/dataset_multiclasse_v2/images/train
+val: C:/Users/JoãoF/Desktop/drone/dataset_multiclasse_v2/images/val
+
+nc: 4
+names: ['Saco de lixo', 'Garrafa PET', 'Latinha', 'Pneu']
