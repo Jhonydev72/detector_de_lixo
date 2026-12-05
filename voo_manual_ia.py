@@ -1,3 +1,13 @@
+"""Inspeção com pilotagem manual, inferência do YOLOv8 e posição estimada por odometria.
+
+Versão de linha de comando, sem banco de dados nem interface web.
+
+Example:
+    ::
+
+        python voo_manual_ia.py
+"""
+
 import cv2
 import time
 import logging
@@ -7,11 +17,28 @@ from ultralytics import YOLO
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - [%(levelname)s] - %(message)s")
 
 class SistemaInspecaoManual:
-    """
-    Integração final: Controle de voo + Inferência YOLOv8 + Odometria (Mock GPS).
-    Atende aos requisitos de detecção e rastreamento espacial do TCC.
+    """Controle de voo, inferência e odometria em uma única janela.
+
+    Attributes:
+        tello (djitellopy.Tello): instância do drone.
+        velocidade (int): velocidade dos comandos de movimento, de 10 a 100 (%).
+        modelo (ultralytics.YOLO): pesos da 1ª iteração
+            (``runs/detect/train-6/weights/best.pt``).
+        lat_inicial (float): latitude de origem, fixa no código, em graus decimais.
+        lon_inicial (float): longitude de origem, fixa no código, em graus
+            decimais.
+        pos_x_cm (float): deslocamento acumulado no eixo x, em cm.
+        pos_y_cm (float): deslocamento acumulado no eixo y, em cm.
+        ultimo_tempo (float): instante do último quadro, em segundos
+            (``time.time()``).
     """
     def __init__(self):
+        """Cria a instância do drone, carrega o modelo e zera a odometria.
+
+        Raises:
+            FileNotFoundError: se o arquivo de pesos não existir no caminho relativo
+                indicado.
+        """
         self.tello = Tello()
         self.velocidade = 50 
         
@@ -28,6 +55,21 @@ class SistemaInspecaoManual:
         self.ultimo_tempo = time.time()
 
     def iniciar_inspecao(self):
+        """Conecta, liga a câmera e executa a inspeção até o operador pressionar Q.
+
+        A cada quadro: soma à posição a velocidade multiplicada pelo tempo decorrido,
+        converte o deslocamento para graus com 0,000009 grau por metro, executa o
+        YOLOv8 com limiar de 0,60 sobre o quadro em 720 × 480 pixels e escreve a
+        telemetria e a posição na tela. Os controles são os de coleta_dataset.py, sem
+        a tecla C.
+
+        Returns:
+            None
+
+        Note:
+            A inspeção não começa se a bateria estiver abaixo de 15 %. Ao sair, por Q
+            ou por erro, o drone recebe o comando de pouso e a conexão é encerrada.
+        """
         try:
             logging.info("Conectando ao DJI Tello...")
             self.tello.connect()
@@ -142,4 +184,4 @@ class SistemaInspecaoManual:
 
 if __name__ == "__main__":
     sistema = SistemaInspecaoManual()
-    sistema.iniciar_inspecao()
+    sistema.iniciar_inspecao()
