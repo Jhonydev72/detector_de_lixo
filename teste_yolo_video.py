@@ -1,3 +1,13 @@
+"""Teste da inferência do YOLOv8 sobre o vídeo do Tello, com pesos pré-treinados no COCO.
+
+Example:
+    ::
+
+        python teste_yolo_video.py
+
+    Pressione Q para encerrar.
+"""
+
 import cv2
 import time
 import logging
@@ -10,16 +20,32 @@ logging.basicConfig(
 )
 
 class AnalisadorIAEdge:
-    """
-    Integração do modelo YOLOv8 para detecção de objetos em tempo real (RF06, RF07).
+    """Detecção em tempo real sobre o vídeo do drone (RF06 e RF07).
+
+    Usa os pesos ``yolov8n.pt``, pré-treinados no conjunto COCO e baixados
+    automaticamente na primeira execução.
+
+    Attributes:
+        tello (djitellopy.Tello): instância do drone.
+        modelo (ultralytics.YOLO): modelo carregado.
     """
     def __init__(self):
+        """Cria a instância do drone e carrega o YOLOv8n."""
         self.tello = Tello()
         logging.info("Carregando modelo YOLOv8 (versão Nano para maior FPS)...")
         # Baixa automaticamente o modelo pré-treinado na primeira execução
         self.modelo = YOLO('yolov8n.pt') 
 
     def testar_deteccao_ao_vivo(self):
+        """Exibe o vídeo com as caixas do YOLO até o operador pressionar Q.
+
+        Conecta ao drone e liga a câmera. Cada quadro é redimensionado para
+        720 × 480 pixels antes da inferência.
+
+        Returns:
+            None: erros são registrados no log; ao sair, a câmera é desligada e a
+            conexão é encerrada.
+        """
         try:
             logging.info("Conectando ao drone...")
             self.tello.connect()
@@ -43,7 +69,7 @@ class AnalisadorIAEdge:
                     resultados = self.modelo(frame_processamento, verbose=False)
                     
                     # O Ultralytics possui um método nativo (plot) que já desenha 
-                    # as bounding boxes e o confianca_ia[cite: 1] na imagem
+                    # as bounding boxes e o confianca_ia na imagem
                     frame_anotado = resultados[0].plot()
 
                     # Mostra a imagem com a Inteligência Artificial atuando
@@ -69,4 +95,4 @@ class AnalisadorIAEdge:
 
 if __name__ == "__main__":
     app = AnalisadorIAEdge()
-    app.testar_deteccao_ao_vivo()
+    app.testar_deteccao_ao_vivo()

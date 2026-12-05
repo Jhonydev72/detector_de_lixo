@@ -1,3 +1,13 @@
+"""Teste integrado de voo com vídeo (RF02, RF03 e RF05).
+
+Example:
+    ::
+
+        python teste_voo_video.py
+
+    Pressione Q para forçar o pouso e encerrar.
+"""
+
 import cv2
 import time
 import logging
@@ -10,18 +20,28 @@ logging.basicConfig(
 )
 
 class VooComVideoTeste:
-    """
-    Módulo de teste integrado (RF02, RF03, RF05):
-    Executa o controle de voo em paralelo com a exibição de vídeo via OpenCV.
+    """Controle de voo em paralelo com a exibição do vídeo no OpenCV.
+
+    Attributes:
+        tello (djitellopy.Tello): instância do drone.
+        voando (bool): verdadeiro entre a decolagem e o pouso.
+        executando (bool): mantém o laço de vídeo ativo; fica falso ao fim da
+            rotina de voo.
     """
     def __init__(self):
+        """Cria a instância do drone e inicializa os indicadores de estado."""
         self.tello = Tello()
         self.voando = False
         self.executando = True
 
     def rotina_de_voo(self):
-        """
-        Executada em uma thread separada para NÃO TRAVAR o vídeo do OpenCV.
+        """Decola, paira 6 s, lê a telemetria e pousa, em uma thread separada do vídeo.
+
+        Espera 3 s antes de decolar, para o vídeo estabilizar. Ao terminar, mesmo com
+        erro, envia o pouso e, 2 s depois, encerra o laço de vídeo.
+
+        Returns:
+            None
         """
         try:
             logging.info(" [VOO] Aguardando 3 segundos para estabilizar o vídeo antes de decolar...")
@@ -56,6 +76,15 @@ class VooComVideoTeste:
                 self.executando = False
 
     def iniciar_teste_integrado(self):
+        """Conecta, liga a câmera, inicia a rotina de voo em paralelo e exibe o vídeo.
+
+        O teste é cancelado se a bateria estiver abaixo de 20 %. A tecla Q força o
+        pouso e encerra o teste.
+
+        Returns:
+            None: erros são registrados no log; ao sair, a câmera é desligada e a
+            conexão é encerrada.
+        """
         try:
             logging.info("Conectando ao DJI Tello...")
             self.tello.connect()
@@ -125,4 +154,4 @@ class VooComVideoTeste:
 
 if __name__ == "__main__":
     app = VooComVideoTeste()
-    app.iniciar_teste_integrado()
+    app.iniciar_teste_integrado()

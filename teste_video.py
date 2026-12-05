@@ -1,3 +1,13 @@
+"""Teste de recepção do vídeo do Tello na estação base, lido pelo OpenCV na porta UDP 11111.
+
+Example:
+    ::
+
+        python teste_video.py
+
+    Pressione Q para encerrar ou S para salvar o quadro atual.
+"""
+
 import cv2
 import time
 import logging
@@ -9,14 +19,29 @@ logging.basicConfig(
 )
 
 class AnalisadorVideoTeste:
-    """
-    Módulo de validação de recepção de frames na estação base (Edge)[cite: 1].
-    Otimizado para o Windows: evita timeout do OpenCV e superaquecimento do VANT[cite: 1].
+    """Validação da recepção de quadros na estação base.
+
+    Lê o vídeo diretamente da porta UDP 11111 com o OpenCV (FFmpeg), em vez do
+    leitor do djitellopy, com parâmetros que evitam o bloqueio do socket no
+    Windows.
+
+    Attributes:
+        tello (djitellopy.Tello): instância do drone.
     """
     def __init__(self):
+        """Cria a instância do drone, ainda sem conectar."""
         self.tello = Tello()
 
     def testar_stream_ao_vivo(self):
+        """Conecta, liga a câmera e exibe o vídeo até o operador pressionar Q.
+
+        A tecla S salva o quadro atual em ``amostra_tello.jpg``. Depois de 50 leituras
+        vazias seguidas, o teste é encerrado por falta de sinal.
+
+        Returns:
+            None: erros são registrados no log; ao sair, a captura e a janela são
+            fechadas e a câmera é desligada.
+        """
         cap = None
         try:
             logging.info("Conectando ao DJI Tello...")
@@ -45,7 +70,7 @@ class AnalisadorVideoTeste:
                 logging.error("Não foi possível abrir a porta de vídeo UDP.")
                 return
 
-            logging.info("Stream ativo! Pressione 'q' para fechar ou 's' para salvar frame[cite: 1].")
+            logging.info("Stream ativo! Pressione 'q' para fechar ou 's' para salvar frame.")
 
             tentativas_vazias = 0
 
@@ -62,13 +87,13 @@ class AnalisadorVideoTeste:
 
                 tentativas_vazias = 0  # Reseta o contador ao receber frame válido
 
-                # Redimensiona para exibição fluida na estação base[cite: 1]
+                # Redimensiona para exibição fluida na estação base
                 frame_exibicao = cv2.resize(frame, (720, 480))
                 cv2.imshow("DJI Tello - Stream de Video (Edge Computing)", frame_exibicao)
 
                 tecla = cv2.waitKey(1) & 0xFF
                 if tecla == ord('q'):
-                    logging.info("Encerramento solicitado pelo operador[cite: 1].")
+                    logging.info("Encerramento solicitado pelo operador.")
                     break
                 elif tecla == ord('s'):
                     cv2.imwrite("amostra_tello.jpg", frame)
@@ -91,4 +116,4 @@ class AnalisadorVideoTeste:
 
 if __name__ == "__main__":
     app = AnalisadorVideoTeste()
-    app.testar_stream_ao_vivo()
+    app.testar_stream_ao_vivo()

@@ -1,3 +1,11 @@
+"""Teste de voo da Sprint 1: conectar, decolar, pairar, ler a telemetria e pousar.
+
+Example:
+    ::
+
+        python teste_voo.py
+"""
+
 import time
 import logging
 from djitellopy import Tello
@@ -9,16 +17,24 @@ logging.basicConfig(
 )
 
 class ControllerVoo:
-    """
-    Classe responsável pelo controle físico e telemetria do DJI Tello.
-    Representa o núcleo operacional de hardware da arquitetura Edge.
+    """Controle de voo e leitura de telemetria do DJI Tello.
+
+    Attributes:
+        tello (djitellopy.Tello): instância do drone.
+        conectado (bool): verdadeiro depois de uma conexão bem-sucedida.
     """
     def __init__(self):
+        """Cria a instância do drone, ainda sem conectar."""
         self.tello = Tello()
         self.conectado = False
 
     def conectar(self) -> bool:
-        """Estabelece conexão UDP com o drone e verifica o nível de bateria."""
+        """Conecta ao drone e confere a bateria.
+
+        Returns:
+            bool: verdadeiro se a conexão funcionou e a bateria está em pelo menos
+            20 %; falso em caso de falha ou de bateria baixa.
+        """
         try:
             logging.info("Iniciando conexão com o DJI Tello...")
             self.tello.connect()
@@ -38,7 +54,11 @@ class ControllerVoo:
             return False
 
     def exibir_telemetria_basica(self):
-        """Coleta e exibe dados básicos de telemetria do voo."""
+        """Registra no log a bateria (%), a altura medida pelo sensor ToF (cm) e a temperatura (°C).
+
+        Returns:
+            None: erros de leitura são registrados no log, sem exceção.
+        """
         try:
             bateria = self.tello.get_battery()
             altura = self.tello.get_distance_tof()  # Altura em cm via sensor ToF
@@ -51,9 +71,14 @@ class ControllerVoo:
             logging.error(f"Erro ao ler telemetria: {e}")
 
     def teste_voo_basico(self):
-        """
-        Executa o fluxo da Sprint 1: conectar, decolar, manter voo estacionário,
-        ler telemetria e pousar com segurança.
+        """Executa o teste: conectar, decolar, pairar 5 s, ler a telemetria, pairar mais 3 s e pousar.
+
+        Returns:
+            None
+
+        Note:
+            O pouso é enviado em um bloco ``finally``, mesmo que ocorra erro durante o
+            voo, e a conexão é encerrada em seguida.
         """
         if not self.conectar():
             logging.error("Não foi possível iniciar o teste de voo.")
@@ -90,4 +115,4 @@ class ControllerVoo:
 if __name__ == "__main__":
     logging.info("=== INICIANDO TESTE DE VOO - SPRINT 1 ===")
     controlador = ControllerVoo()
-    controlador.teste_voo_basico()
+    controlador.teste_voo_basico()
