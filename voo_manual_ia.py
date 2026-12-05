@@ -184,4 +184,4 @@ class SistemaInspecaoManual:
 
 if __name__ == "__main__":
     sistema = SistemaInspecaoManual()
-    sistema.iniciar_inspecao()
+    sistema.iniciar_inspecao()

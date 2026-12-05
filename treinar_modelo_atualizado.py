@@ -1,8 +1,7 @@
 """Treinamento da 2ª iteração: YOLOv8n com quatro classes (modelo em uso).
 
 Classes: saco de lixo, garrafa PET, latinha e pneu. Gerou a execução
-yolo_multiclasse_v1, em 10/10/2026, cujo best.pt é o usado pela API
-(seção 3.2.2 do TCC).
+yolo_multiclasse_v1, em 10/10/2026, cujo best.pt é o usado pela API.
 
 Note:
     O caminho do data.yaml é absoluto e aponta para a máquina em que o
@@ -23,7 +22,7 @@ def iniciar_treinamento_gpu():
     """Treina o YOLOv8n multiclasse por 50 épocas, com imagens de 640 pixels, na GPU 0.
 
     Parte dos pesos ``yolov8n.pt`` pré-treinados no conjunto COCO e usa o
-    conjunto ``dataset_multiclasse`` (Tabela 1 do TCC).
+    conjunto ``dataset_multiclasse`` (365 imagens).
 
     Returns:
         None: os pesos são gravados em
@@ -54,4 +53,4 @@ def iniciar_treinamento_gpu():
     logging.info("Treinamento finalizado! Pesos salvos na pasta 'modelos_tcc/yolo_multiclasse_v1/weights/best.pt'")
 
 if __name__ == "__main__":
-    iniciar_treinamento_gpu()
+    iniciar_treinamento_gpu()

@@ -1,8 +1,7 @@
 """Treinamento da 3ª iteração: YOLOv8s com o conjunto ampliado (603 imagens).
 
 Gerou a execução yolo_v2_small, em 27/10/2026, com parada antecipada na
-época 75 (seções 3.2.2 e 4.8 do TCC). Este modelo não substituiu o da
-2ª iteração na API.
+época 75. Este modelo não substituiu o da 2ª iteração na API.
 
 Note:
     O caminho do data_v2.yaml é absoluto e aponta para a máquina em que o
@@ -52,4 +51,4 @@ def iniciar_treinamento_v2():
     logging.info("Treinamento V2 finalizado! Pesos salvos em 'runs/detect/modelos_tcc/yolo_v2_small/weights/best.pt'")
 
 if __name__ == "__main__":
-    iniciar_treinamento_v2()
+    iniciar_treinamento_v2()

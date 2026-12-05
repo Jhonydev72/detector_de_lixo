@@ -154,4 +154,4 @@ class VooComVideoTeste:
 
 if __name__ == "__main__":
     app = VooComVideoTeste()
-    app.iniciar_teste_integrado()
+    app.iniciar_teste_integrado()

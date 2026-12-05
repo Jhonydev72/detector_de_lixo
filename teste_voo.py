@@ -115,4 +115,4 @@ class ControllerVoo:
 if __name__ == "__main__":
     logging.info("=== INICIANDO TESTE DE VOO - SPRINT 1 ===")
     controlador = ControllerVoo()
-    controlador.teste_voo_basico()
+    controlador.teste_voo_basico()
