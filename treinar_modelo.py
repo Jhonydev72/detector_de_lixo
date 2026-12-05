@@ -1,6 +1,6 @@
 """Treinamento da 1ª iteração do modelo: YOLOv8n com uma classe (saco_lixo).
 
-Gerou a execução train-6, em 30/08/2026 (seção 3.2.2 do TCC).
+Gerou a execução train-6, em 30/08/2026.
 
 Example:
     Na pasta que contém o data.yaml::
@@ -44,4 +44,4 @@ def iniciar_treinamento_gpu():
     logging.info("Treinamento finalizado! Pesos salvos em 'runs/detect/train/weights/best.pt'")
 
 if __name__ == "__main__":
-    iniciar_treinamento_gpu()
+    iniciar_treinamento_gpu()

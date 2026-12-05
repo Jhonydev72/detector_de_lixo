@@ -1,6 +1,6 @@
 """Coleta de imagens para o conjunto de dados, com pilotagem pelo teclado.
 
-Usado para montar o conjunto de treinamento (seção 3.2.1 do TCC).
+Usado para montar o conjunto de treinamento.
 Controles: T decola, Y pousa, W/S/A/D movimentam, I/K sobem e descem, J/L
 giram, X/Z ajustam a velocidade, C salva o quadro e Q encerra.
 
@@ -152,4 +152,4 @@ class ColetorDatasetEdge:
 
 if __name__ == "__main__":
     coletor = ColetorDatasetEdge()
-    coletor.iniciar_coleta()
+    coletor.iniciar_coleta()

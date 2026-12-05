@@ -116,4 +116,4 @@ class AnalisadorVideoTeste:
 
 if __name__ == "__main__":
     app = AnalisadorVideoTeste()
-    app.testar_stream_ao_vivo()
+    app.testar_stream_ao_vivo()

@@ -95,4 +95,4 @@ class AnalisadorIAEdge:
 
 if __name__ == "__main__":
     app = AnalisadorIAEdge()
-    app.testar_deteccao_ao_vivo()
+    app.testar_deteccao_ao_vivo()
