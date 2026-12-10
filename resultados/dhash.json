@@ -1,0 +1,16 @@
+{
+  "limite_bits": 30,
+  "total_bits": 256,
+  "teste_independente_x_treino": {
+    "imagens": 238,
+    "minimo": 62,
+    "mediana": 95.0,
+    "ate_30_bits": 0
+  },
+  "validacao_x_treino": {
+    "imagens": 73,
+    "minimo": 31,
+    "mediana": 91,
+    "ate_30_bits": 0
+  }
+}

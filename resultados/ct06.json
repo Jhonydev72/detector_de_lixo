@@ -1,0 +1,66 @@
+{
+  "ambiente": {
+    "data_execucao": "2026-12-06T21:29:52-03:00",
+    "python": "3.11.9",
+    "ultralytics": "8.4.135",
+    "torch": "2.5.1+cu121",
+    "gpu": "NVIDIA GeForce RTX 2050"
+  },
+  "modelo": "C:/Users/JoãoF/Desktop/drone/runs/detect/modelos_tcc/yolo_multiclasse_v1-5/weights/best.pt (2ª iteração)",
+  "imgsz_640": {
+    "parametros": {
+      "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\validacao_tcc.yaml",
+      "imgsz": 640,
+      "batch": 16,
+      "conf": 0.001,
+      "iou": 0.7,
+      "device": 0,
+      "plots": false,
+      "verbose": false
+    },
+    "mAP50": 0.8334,
+    "mAP50_95": 0.6207,
+    "precisao": 0.8004,
+    "revocacao": 0.8698,
+    "AP50_por_classe": {
+      "Saco de lixo": 0.7926,
+      "Garrafa PET": 0.8548,
+      "Latinha": 0.8906,
+      "Pneu": 0.7957
+    },
+    "tempo_ms_por_imagem": {
+      "preprocess": 0.82,
+      "inference": 7.3,
+      "loss": 0.0,
+      "postprocess": 1.13
+    }
+  },
+  "imgsz_320": {
+    "parametros": {
+      "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\validacao_tcc.yaml",
+      "imgsz": 320,
+      "batch": 16,
+      "conf": 0.001,
+      "iou": 0.7,
+      "device": 0,
+      "plots": false,
+      "verbose": false
+    },
+    "mAP50": 0.7462,
+    "mAP50_95": 0.5249,
+    "precisao": 0.796,
+    "revocacao": 0.7813,
+    "AP50_por_classe": {
+      "Saco de lixo": 0.7568,
+      "Garrafa PET": 0.797,
+      "Latinha": 0.8264,
+      "Pneu": 0.6049
+    },
+    "tempo_ms_por_imagem": {
+      "preprocess": 0.23,
+      "inference": 3.08,
+      "loss": 0.0,
+      "postprocess": 1.08
+    }
+  }
+}

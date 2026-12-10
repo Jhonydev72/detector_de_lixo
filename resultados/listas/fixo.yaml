@@ -1,0 +1,4 @@
+train: C:/Users/JoãoF/Desktop/drone/resultados/listas/fixo_treino.txt
+val: C:/Users/JoãoF/Desktop/drone/resultados/listas/fixo_val.txt
+nc: 4
+names: ['Saco de lixo', 'Garrafa PET', 'Latinha', 'Pneu']

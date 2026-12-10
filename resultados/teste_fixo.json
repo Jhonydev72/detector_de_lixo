@@ -1,0 +1,204 @@
+{
+  "ambiente": {
+    "data_execucao": "2026-12-06T21:35:28-03:00",
+    "python": "3.11.9",
+    "ultralytics": "8.4.135",
+    "torch": "2.5.1+cu121",
+    "gpu": "NVIDIA GeForce RTX 2050"
+  },
+  "divisao": {
+    "fixo_treino": 404,
+    "fixo_validacao": 96,
+    "fixo_teste": 103
+  },
+  "datas_teste": [
+    "19/10",
+    "20/10"
+  ],
+  "2a_iteracao_yolov8n": {
+    "config": {
+      "base": "yolov8n.pt",
+      "epochs": 50,
+      "patience": 100
+    },
+    "minutos_treino": 7.8,
+    "treino": {
+      "parametros": {
+        "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\fixo_aval_treino.yaml",
+        "imgsz": 640,
+        "batch": 16,
+        "conf": 0.001,
+        "iou": 0.7,
+        "device": 0,
+        "plots": false,
+        "verbose": false
+      },
+      "mAP50": 0.988,
+      "mAP50_95": 0.8214,
+      "precisao": 0.9818,
+      "revocacao": 0.99,
+      "AP50_por_classe": {
+        "Saco de lixo": 0.9874,
+        "Garrafa PET": 0.9916,
+        "Latinha": 0.9861,
+        "Pneu": 0.9867
+      },
+      "tempo_ms_por_imagem": {
+        "preprocess": 1.17,
+        "inference": 5.4,
+        "loss": 0.0,
+        "postprocess": 1.2
+      }
+    },
+    "validacao": {
+      "parametros": {
+        "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\fixo.yaml",
+        "imgsz": 640,
+        "batch": 16,
+        "conf": 0.001,
+        "iou": 0.7,
+        "device": 0,
+        "plots": false,
+        "verbose": false
+      },
+      "mAP50": 0.8045,
+      "mAP50_95": 0.6068,
+      "precisao": 0.7236,
+      "revocacao": 0.828,
+      "AP50_por_classe": {
+        "Saco de lixo": 0.7766,
+        "Garrafa PET": 0.8453,
+        "Latinha": 0.8689,
+        "Pneu": 0.7272
+      },
+      "tempo_ms_por_imagem": {
+        "preprocess": 0.89,
+        "inference": 7.1,
+        "loss": 0.0,
+        "postprocess": 1.26
+      }
+    },
+    "teste_fixo": {
+      "parametros": {
+        "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\fixo_aval_teste.yaml",
+        "imgsz": 640,
+        "batch": 16,
+        "conf": 0.001,
+        "iou": 0.7,
+        "device": 0,
+        "plots": false,
+        "verbose": false
+      },
+      "mAP50": 0.7228,
+      "mAP50_95": 0.5645,
+      "precisao": 0.6803,
+      "revocacao": 0.8689,
+      "AP50_por_classe": {
+        "Saco de lixo": 0.8758,
+        "Garrafa PET": 0.2582,
+        "Latinha": 0.8951,
+        "Pneu": 0.862
+      },
+      "tempo_ms_por_imagem": {
+        "preprocess": 0.95,
+        "inference": 7.22,
+        "loss": 0.0,
+        "postprocess": 1.31
+      }
+    },
+    "diferenca_treino_teste_mAP50": 0.2652
+  },
+  "3a_iteracao_yolov8s": {
+    "config": {
+      "base": "yolov8s.pt",
+      "epochs": 150,
+      "patience": 30
+    },
+    "minutos_treino": 14.0,
+    "treino": {
+      "parametros": {
+        "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\fixo_aval_treino.yaml",
+        "imgsz": 640,
+        "batch": 16,
+        "conf": 0.001,
+        "iou": 0.7,
+        "device": 0,
+        "plots": false,
+        "verbose": false
+      },
+      "mAP50": 0.9863,
+      "mAP50_95": 0.7937,
+      "precisao": 0.9809,
+      "revocacao": 0.9853,
+      "AP50_por_classe": {
+        "Saco de lixo": 0.9839,
+        "Garrafa PET": 0.9924,
+        "Latinha": 0.986,
+        "Pneu": 0.983
+      },
+      "tempo_ms_por_imagem": {
+        "preprocess": 2.02,
+        "inference": 11.84,
+        "loss": 0.0,
+        "postprocess": 2.2
+      }
+    },
+    "validacao": {
+      "parametros": {
+        "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\fixo.yaml",
+        "imgsz": 640,
+        "batch": 16,
+        "conf": 0.001,
+        "iou": 0.7,
+        "device": 0,
+        "plots": false,
+        "verbose": false
+      },
+      "mAP50": 0.8151,
+      "mAP50_95": 0.5995,
+      "precisao": 0.7201,
+      "revocacao": 0.8502,
+      "AP50_por_classe": {
+        "Saco de lixo": 0.7122,
+        "Garrafa PET": 0.8354,
+        "Latinha": 0.8461,
+        "Pneu": 0.8667
+      },
+      "tempo_ms_por_imagem": {
+        "preprocess": 1.95,
+        "inference": 13.01,
+        "loss": 0.0,
+        "postprocess": 2.94
+      }
+    },
+    "teste_fixo": {
+      "parametros": {
+        "data": "C:\\Users\\JoãoF\\Desktop\\drone\\resultados\\listas\\fixo_aval_teste.yaml",
+        "imgsz": 640,
+        "batch": 16,
+        "conf": 0.001,
+        "iou": 0.7,
+        "device": 0,
+        "plots": false,
+        "verbose": false
+      },
+      "mAP50": 0.6897,
+      "mAP50_95": 0.5302,
+      "precisao": 0.6828,
+      "revocacao": 0.8604,
+      "AP50_por_classe": {
+        "Saco de lixo": 0.8604,
+        "Garrafa PET": 0.1963,
+        "Latinha": 0.862,
+        "Pneu": 0.84
+      },
+      "tempo_ms_por_imagem": {
+        "preprocess": 2.23,
+        "inference": 13.7,
+        "loss": 0.0,
+        "postprocess": 3.45
+      }
+    },
+    "diferenca_treino_teste_mAP50": 0.2966
+  }
+}
